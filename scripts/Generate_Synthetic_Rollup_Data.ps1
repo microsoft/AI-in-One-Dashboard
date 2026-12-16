@@ -116,17 +116,6 @@ function Get-IsSensitive([string]$sensLabel, [string]$resourceSensLabel) {
 function Get-AiModel([string]$modelName) {
     $m = $modelName.ToUpperInvariant()
     if (-not $m -or $m -eq 'NULL') { return 'Embedded App (no model logged)' }
-    if ($m -like '*DEEP_LEO*') { return 'GPT-4 (Standard)' }
-    if ($m -like '*REASONING*') { return 'Reasoning Model (o1/o3)' }
-    if ($m -like '*OFFENSIVE*') { return 'Safety Filter (blocked)' }
-    if ($m -like '*GPT-41*' -or $m -like '*GPT-4.1*') { return 'GPT-4.1 (Next Gen)' }
-    if ($m -like '*O3-MINI*' -or $m -like '*O3MINI*') { return 'o3-mini (Reasoning)' }
-    if ($m -like '*O3*' -or $m -like '*O1*') { return 'Reasoning Model (o-series)' }
-    if ($m -like '*GPT-5*' -or $m -like '*GPT5*') { return 'GPT-5 (Next Gen)' }
-    if ($m -like '*CLAUDE*') { return 'Claude (Anthropic)' }
-    if ($m -like '*GEMINI*') { return 'Gemini (Google)' }
-    if ($m -like '*LLAMA*' -or $m -like '*META*') { return 'LLaMA (Meta)' }
-    if ($m -like '*PHI*') { return 'Phi (Microsoft Small Model)' }
     return $modelName
 }
 

@@ -1,6 +1,6 @@
 # Generated from the repository's AIO processor. Do not hand-edit this cell.
 # LRU decorators omitted for Spark worker serialization; classifier logic is unchanged.
-# Source SHA-256: 1274126c618c1841fffe0dd44caf77052573876f7175abc7463c5bd283b82e59
+# Source SHA-256: 9130590eb14cd3361b8d35675c32262a47af1674c0dc58a1317b855fc030de11
 
 from __future__ import annotations
 
@@ -393,29 +393,7 @@ def compute_ai_model(model_name: str) -> str:
     m = (model_name or "").upper()
     if not m or m == "NULL":
         return "Embedded App (no model logged)"
-    if "DEEP_LEO" in m:
-        return "GPT-4 (Standard)"
-    if "REASONING" in m:
-        return "Reasoning Model (o1/o3)"
-    if "OFFENSIVE" in m:
-        return "Safety Filter (blocked)"
-    if "GPT-41" in m or "GPT-4.1" in m:
-        return "GPT-4.1 (Next Gen)"
-    if "O3-MINI" in m or "O3MINI" in m:
-        return "o3-mini (Reasoning)"
-    if "O3" in m or "O1" in m:
-        return "Reasoning Model (o-series)"
-    if "GPT-5" in m or "GPT5" in m:
-        return "GPT-5 (Next Gen)"
-    if "CLAUDE" in m:
-        return "Claude (Anthropic)"
-    if "GEMINI" in m:
-        return "Gemini (Google)"
-    if "LLAMA" in m or "META" in m:
-        return "LLaMA (Meta)"
-    if "PHI" in m:
-        return "Phi (Microsoft Small Model)"
-    return model_name or ""
+    return model_name
 
 def _resource_behavior(
     profile: str, res_type: str, res_action: str, site_url: str, is_active: bool
